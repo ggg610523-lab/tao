@@ -1,0 +1,116 @@
+{
+  "status": "open",
+  "surviving_ids": [
+    "controller_no_show",
+    "startup_block",
+    "storyboard_lookup_fail",
+    "wm_hidden"
+  ],
+  "ranked": [
+    {
+      "id": "nsappmain_trap",
+      "label": "Trap _NSApplicationMain entry in a copied AppKit",
+      "cost": 1,
+      "gain": 1,
+      "worst_survivors": 3,
+      "score": 1,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "controller_no_show",
+            "storyboard_lookup_fail",
+            "wm_hidden"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "startup_block"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "x11_windows",
+      "label": "Enumerate visible and unmapped X11 windows while Latest runs",
+      "cost": 1,
+      "gain": 1,
+      "worst_survivors": 3,
+      "score": 1,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "none",
+          "hypothesis_ids": [
+            "controller_no_show",
+            "startup_block",
+            "storyboard_lookup_fail"
+          ]
+        },
+        {
+          "outcome": "visible",
+          "hypothesis_ids": [
+            "wm_hidden"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instantiate_trap",
+      "label": "Trap instantiateInitialController in a copied AppKit",
+      "cost": 3,
+      "gain": 2,
+      "worst_survivors": 2,
+      "score": 0.6666666666666666,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "controller_no_show",
+            "wm_hidden"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "startup_block",
+            "storyboard_lookup_fail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "akload_trap",
+      "label": "Trap _AKLoadMainStoryboard entry in a copied AppKit",
+      "cost": 2,
+      "gain": 1,
+      "worst_survivors": 3,
+      "score": 0.5,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "controller_no_show",
+            "storyboard_lookup_fail",
+            "wm_hidden"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "startup_block"
+          ]
+        }
+      ]
+    }
+  ],
+  "ignored_observations": [],
+  "applied_observations": [],
+  "excluded": [],
+  "next_probe_id": "nsappmain_trap",
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

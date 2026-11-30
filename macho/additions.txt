@@ -1,0 +1,18 @@
+# Mach-O libraries and frameworks that are not in the original package: built like macho/targets.txt (tools/build-macho.py), but there is no original to
+# compare with. tests/additions.py runs their tests (macho/<folder>/tests/*.c, golden output next to each as NAME.expected, recorded on a Mac), and
+# tools/make-deb.sh adds the files to the package.
+usr/lib/libpcre.0
+usr/lib/swift/libswiftSceneKit
+usr/lib/swift/libswiftQuickLookUI
+usr/lib/swift/libswiftDataDetection
+usr/lib/swift/libswiftCoreMediaIO
+usr/lib/swift/libswiftGLKit
+usr/lib/swift/libswiftSpriteKit
+usr/lib/swift/libswiftVideoToolbox
+usr/lib/swift/libswiftMLCompute
+usr/lib/libxslt.1
+usr/lib/libexslt.0
+usr/lib/libtidy.A
+usr/lib/libncurses.5.4
+usr/lib/libedit.3
+usr/lib/libsasl2.2

@@ -1,0 +1,5 @@
+{
+  "target": "Latest 0.11 macOS x86_64 slice",
+  "launch": "REEF_ARTIFACTS_DIR=/home/mango/Music/reef-src-main/artifacts LD_LIBRARY_PATH=/home/mango/Music/reef-src-main/runtime/toolkit/usr/lib/x86_64-linux-gnu CFFIXED_USER_HOME=<fresh> reef --stub-missing /tmp/opencode/latest011/Latest.app",
+  "observation_window_seconds": 15
+}

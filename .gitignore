@@ -1,0 +1,16 @@
+__pycache__/
+*.deb
+*.o
+*.profraw
+*.dmg
+frameworks/out/
+build/
+build-toolkit/
+experiments/mayo-renderer/build/
+artifacts/
+runtime/
+upstream/
+third_party/*/build*/
+third_party/*/.git
+third_party/.git-*
+*.dmg

@@ -1,0 +1,77 @@
+{
+  "status": "open",
+  "surviving_ids": [
+    "controller_no_show",
+    "storyboard_lookup_fail"
+  ],
+  "ranked": [
+    {
+      "id": "instantiate_trap",
+      "label": "Trap instantiateInitialController in a copied AppKit",
+      "cost": 3,
+      "gain": 1,
+      "worst_survivors": 1,
+      "score": 0.3333333333333333,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "controller_no_show"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "storyboard_lookup_fail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "akload_trap",
+      "label": "Trap _AKLoadMainStoryboard entry in a copied AppKit",
+      "cost": 2,
+      "gain": 0,
+      "worst_survivors": 2,
+      "score": 0,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "controller_no_show",
+            "storyboard_lookup_fail"
+          ]
+        }
+      ]
+    }
+  ],
+  "ignored_observations": [],
+  "applied_observations": [
+    {
+      "id": "obs_89c9454b5ad530d468435e36d6d3778e7f12281b6c76a5d6af8b023927d3a23e",
+      "probe_id": "nsappmain_trap",
+      "authority": "reported",
+      "source": "Patched ud2 at AppKit _NSApplicationMain (image +0xbc910); Reef reported SIGILL at 0x1007bc910 immediately after launch. /tmp/opencode/rea-nsapp.log"
+    },
+    {
+      "id": "obs_579e70f831fd55163018bae321dceab97bdbfc791fe0368d3e4d0f1c71b92090",
+      "probe_id": "x11_windows",
+      "authority": "reported",
+      "source": "Fresh unpatched runtime run; xdotool all-window enumeration for 12s found no Reef Latest window (only a Firefox tab whose title contains Latest). /tmp/opencode/rea-x11-windows.txt"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "nsappmain_trap",
+      "reason": "already_observed"
+    },
+    {
+      "id": "x11_windows",
+      "reason": "already_observed"
+    }
+  ],
+  "next_probe_id": "instantiate_trap",
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

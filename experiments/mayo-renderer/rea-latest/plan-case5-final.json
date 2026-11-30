@@ -1,0 +1,25 @@
+{
+  "status": "resolved",
+  "surviving_ids": [
+    "touchbar_outlet_force_unwrap"
+  ],
+  "ranked": [],
+  "ignored_observations": [],
+  "applied_observations": [
+    {
+      "id": "obs_249434992561550b088f31159dd2bd74e22f5501909d531901a8fb328d125a65",
+      "probe_id": "trap_async_unwrap",
+      "authority": "reported",
+      "source": "Flattened-nib launch crashed with SIGILL at image +0xb1f5 in Latest, called from libdispatch main queue. /tmp/opencode/rea-flat.log"
+    },
+    {
+      "id": "obs_b65ff6632fab5f66fb180a030e8bd0e0fb30603ea28849f5f066a07196535bf1",
+      "probe_id": "nil_safe_patch",
+      "authority": "reported",
+      "source": "Patched x86 slice offsets 0xb053/0xb08b/0xb0c3/0xb0fb; relaunch produced X11 window 44040207 titled Latest owned by pid 59701. /tmp/opencode/rea-flat2.log and xdotool enumeration"
+    }
+  ],
+  "excluded": [],
+  "next_probe_id": null,
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

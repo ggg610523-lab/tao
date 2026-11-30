@@ -1,0 +1,49 @@
+{
+  "capabilities": ["reef-runtime", "binary-patch", "app-bundle-edit", "x11"],
+  "hypotheses": [
+    {
+      "id": "directory_nib_data_nil",
+      "label": "AppKit reads the .nib directory as a file, so NSNib initWithNibData receives nil and load fails",
+      "predictions": {
+        "trap_nsnib_nil": "hit",
+        "flat_nib_fix": "visible"
+      }
+    },
+    {
+      "id": "instantiate_returns_no",
+      "label": "NSNib is created but _instantiateWithOwner returns NO for another reason",
+      "predictions": {
+        "trap_nsnib_nil": "not_hit",
+        "flat_nib_fix": "none"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "trap_nsnib_nil",
+      "label": "Trap the no-NSNib failure path in _loadNibNamed",
+      "cost": 1,
+      "requires": ["reef-runtime", "binary-patch"],
+      "effects": [],
+      "reset": "Restore pristine AppKit and use fresh CFFIXED_USER_HOME.",
+      "steps": [
+        "Patch ud2 at AppKit image offset 0x1d75c4.",
+        "Launch Latest 0.11 under Reef.",
+        "Record SIGILL hit or no hit."
+      ]
+    },
+    {
+      "id": "flat_nib_fix",
+      "label": "Flatten each .nib directory to its legacy keyedobjects.nib file and relaunch",
+      "cost": 3,
+      "requires": ["reef-runtime", "app-bundle-edit", "x11"],
+      "effects": [],
+      "reset": "Use an untouched copy of Latest.app and pristine AppKit.",
+      "steps": [
+        "In a copied Main.storyboardc, replace every Foo.nib directory with a Foo.nib file containing that directory's keyedobjects.nib.",
+        "Launch the copied app under Reef with unpatched AppKit.",
+        "Enumerate X11 windows and record whether a Latest window appears."
+      ]
+    }
+  ]
+}

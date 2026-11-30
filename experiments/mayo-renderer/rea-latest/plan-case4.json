@@ -1,0 +1,60 @@
+{
+  "status": "open",
+  "surviving_ids": [
+    "directory_nib_data_nil",
+    "instantiate_returns_no"
+  ],
+  "ranked": [
+    {
+      "id": "trap_nsnib_nil",
+      "label": "Trap the no-NSNib failure path in _loadNibNamed",
+      "cost": 1,
+      "gain": 1,
+      "worst_survivors": 1,
+      "score": 1,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "directory_nib_data_nil"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "instantiate_returns_no"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flat_nib_fix",
+      "label": "Flatten each .nib directory to its legacy keyedobjects.nib file and relaunch",
+      "cost": 3,
+      "gain": 1,
+      "worst_survivors": 1,
+      "score": 0.3333333333333333,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "none",
+          "hypothesis_ids": [
+            "instantiate_returns_no"
+          ]
+        },
+        {
+          "outcome": "visible",
+          "hypothesis_ids": [
+            "directory_nib_data_nil"
+          ]
+        }
+      ]
+    }
+  ],
+  "ignored_observations": [],
+  "applied_observations": [],
+  "excluded": [],
+  "next_probe_id": "trap_nsnib_nil",
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

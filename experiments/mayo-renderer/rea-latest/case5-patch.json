@@ -1,0 +1,48 @@
+{
+  "capabilities": ["reef-runtime", "binary-patch", "x11"],
+  "hypotheses": [
+    {
+      "id": "touchbar_outlet_force_unwrap",
+      "label": "updateCheckerDidFinishCheckingForUpdates force-unwraps a nil Touch Bar outlet, trapping at image +0xb1f5",
+      "predictions": {
+        "trap_async_unwrap": "hit",
+        "nil_safe_patch": "visible"
+      }
+    },
+    {
+      "id": "other_async_force_unwrap",
+      "label": "A different async Swift force-unwrap causes the SIGILL",
+      "predictions": {
+        "trap_async_unwrap": "not_hit",
+        "nil_safe_patch": "none"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "trap_async_unwrap",
+      "label": "Record the natural SIGILL after flattened storyboard load",
+      "cost": 1,
+      "requires": ["reef-runtime"],
+      "effects": [],
+      "reset": "Use freshly flattened app copy with pristine AppKit and fresh CFFIXED_USER_HOME.",
+      "steps": [
+        "Launch flattened Latest 0.11 under Reef.",
+        "Record SIGILL frame and image offset from /tmp/opencode/rea-flat.log."
+      ]
+    },
+    {
+      "id": "nil_safe_patch",
+      "label": "Replace four nil-trap conditional jumps in updateCheckerDidFinishCheckingForUpdates with jumps to their continuations",
+      "cost": 2,
+      "requires": ["reef-runtime", "binary-patch", "x11"],
+      "effects": [],
+      "reset": "Restore pristine x86_64 slice from the unpatched 0.11 app and keep flattened nibs.",
+      "steps": [
+        "Patch image offsets 0xb053, 0xb08b, 0xb0c3, and 0xb0fb from je trap to short jmp continuation.",
+        "Launch the patched bundle under Reef with pristine AppKit.",
+        "Enumerate X11 windows with xdotool and require a Latest window owned by the Reef process."
+      ]
+    }
+  ]
+}

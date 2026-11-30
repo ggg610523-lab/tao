@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "artifact": {
+    "kind": "mach-o-fat",
+    "path": "/tmp/opencode/latest011/Latest.app/Contents/MacOS/Latest",
+    "source_root": "/tmp/opencode/latest011/Latest.app/Contents/MacOS",
+    "input_file": "Latest",
+    "sha256": "cfe90804b6508b27f9db6a5e5e926ec38472bd21d6efa7a524840a450881fd70",
+    "file_count": 1,
+    "bytes": 1338016
+  },
+  "contexts": [],
+  "nodes": [],
+  "edges": [],
+  "evidence": [],
+  "findings": [],
+  "unknowns": [
+    {
+      "code": "provider_required",
+      "detail": "Detected mach-o-fat. See artifact_details for static format coverage. Semantic analysis needs a format-specific provider."
+    }
+  ],
+  "capabilities": [
+    "bounded-static-inventory",
+    "static-format:mach-o-fat"
+  ],
+  "artifact_details": {
+    "static_only": true,
+    "executed": false,
+    "formats": [
+      {
+        "path": "Latest",
+        "sha256": "cfe90804b6508b27f9db6a5e5e926ec38472bd21d6efa7a524840a450881fd70",
+        "size": 1338016,
+        "format": "mach-o-fat",
+        "confidence": "structure",
+        "metadata": {
+          "magic": "cafebabe",
+          "architecture_count": 2,
+          "fat_64": false,
+          "targets": [
+            {
+              "architecture": "arm64",
+              "variant": "0x00000000",
+              "kind": "executable",
+              "platform": "macos",
+              "minimumOS": "11.0.0"
+            },
+            {
+              "architecture": "x86_64",
+              "variant": "0x00000003",
+              "kind": "executable",
+              "platform": "macos",
+              "minimumOS": "10.15.0"
+            }
+          ],
+          "target_coverage": "complete"
+        },
+        "unknowns": [],
+        "static_only": true,
+        "executed": false
+      }
+    ]
+  },
+  "limits": {
+    "coverage": "bounded-static",
+    "target_executed": false,
+    "max_files": 256,
+    "max_file_bytes": 2097152,
+    "max_total_bytes": 16777216,
+    "max_ast_nodes": 100000,
+    "max_directory_depth": 32,
+    "max_contexts": 128,
+    "max_nodes": 5000,
+    "max_edges": 10000,
+    "max_evidence": 5000,
+    "max_analysis_occurrences": 1024,
+    "max_diagnostics": 2000,
+    "analyzed_occurrences": 0,
+    "parser": "acorn-8.15.0"
+  },
+  "coverage": {
+    "admitted_files": [
+      "Latest"
+    ],
+    "visited_files": [],
+    "analyzed_files": [],
+    "unparsed_files": [
+      "Latest"
+    ],
+    "omitted_files": [],
+    "scope": {
+      "include": [],
+      "exclude": [],
+      "explicit": false,
+      "omitted": [],
+      "visited_entries": 1,
+      "policy_sha256": "bcc2f7aed6b59d62d50e40584b82bc67d8b784d501cdd45a57cf21871681cf01"
+    },
+    "max_visited_entries": 4096,
+    "max_omissions": 2048
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "capabilities": [
+    "reef-runtime",
+    "binary-patch"
+  ],
+  "created_at": "2026-11-30T06:05:23.290Z",
+  "goal": "Find where the instantiated Latest main window controller stops between showWindow and X11 mapping under Reef",
+  "hypotheses": [
+    {
+      "id": "show_not_called",
+      "label": "AKLoadMainStoryboard does not call showWindow on the instantiated controller",
+      "predictions": {
+        "key_trap": "not_hit",
+        "order_trap": "not_hit",
+        "show_trap": "not_hit"
+      }
+    },
+    {
+      "id": "order_not_called",
+      "label": "showWindow is called but NSWindow ordering is skipped",
+      "predictions": {
+        "key_trap": "not_hit",
+        "order_trap": "not_hit",
+        "show_trap": "hit"
+      }
+    },
+    {
+      "id": "mapping_fails",
+      "label": "showWindow and NSWindow ordering are called but Reef's window server does not map an X11 window",
+      "predictions": {
+        "key_trap": "hit",
+        "order_trap": "hit",
+        "show_trap": "hit"
+      }
+    }
+  ],
+  "id": "rpm_307ba146-3646-4544-97b3-2f50a4821bc4",
+  "observations": [],
+  "probes": [
+    {
+      "cost": 1,
+      "effects": [],
+      "id": "show_trap",
+      "label": "Trap -[NSWindowController showWindow:] entry",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and unmodified copied AppKit.",
+      "steps": [
+        "Patch ud2 at AppKit -[NSWindowController showWindow:].",
+        "Launch Latest 0.11 under Reef.",
+        "Record SIGILL hit or no hit."
+      ]
+    },
+    {
+      "cost": 2,
+      "effects": [],
+      "id": "key_trap",
+      "label": "Trap -[NSWindow makeKeyAndOrderFront:] entry",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and unmodified copied AppKit.",
+      "steps": [
+        "Patch ud2 at AppKit -[NSWindow makeKeyAndOrderFront:].",
+        "Launch Latest 0.11 under Reef.",
+        "Record SIGILL hit or no hit."
+      ]
+    },
+    {
+      "cost": 2,
+      "effects": [],
+      "id": "order_trap",
+      "label": "Trap -[NSWindow orderWindow:relativeTo:] entry",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and unmodified copied AppKit.",
+      "steps": [
+        "Patch ud2 at AppKit -[NSWindow orderWindow:relativeTo:].",
+        "Launch Latest 0.11 under Reef.",
+        "Record SIGILL hit or no hit."
+      ]
+    }
+  ],
+  "revision": 2,
+  "schema_version": 1,
+  "target": {
+    "kind": "mach-o-fat",
+    "sha256": "cfe90804b6508b27f9db6a5e5e926ec38472bd21d6efa7a524840a450881fd70"
+  }
+}

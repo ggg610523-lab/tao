@@ -1,0 +1,179 @@
+1 2 + 3 =
+1 2 + 3 ie
+1 2 + 3 ie rep
+1 2 + 3 ie rep ie rep
+5 + 3 * 2
+9 / 0
+9 / 0 ie
+1 0 0 + 1 0 %
+5 0 - 1 0 %
+1 0 0 * 5 %
+2 0 0 / 5 0 %
+5 %
+5 % %
+8 + 5 % %
+5 % 2
+5 neg
+5 neg neg
+5 + 3 neg
+5 + neg
+1 2 3 del del
+5 del
+5 + 3 del del
+7 . 5 + . 2 5
+1 . 5 . 5
+. 
+0 0
+0 5
+1 / 3
+1 / 3 ie
+1 0 0 / 3
+2 pow 1 0 0
+2 pow 1 0 0 0
+2 pow 3 pow 2
+2 pow 3 neg
+3 + 4 AC
+3 + 4 C
+3 + 4 C 5
+1 2 C
+1 2 C C
+5 + *
+5 + - 3
+( 1 + 2 ) * 3
+( 1 + 2
+2 + ( 3 * 4 )
+3 ( 4
+3 pi
+pi 2
+2 pi
+e
+1 0 e 3
+2 sqrt
+2 sqrt 3
+9 sqrt
+2 + 3 sqrt
+5 sq
+2 + 3 sq
+3 cube
+5 fact
+7 fact
+1 0 fact
+3 . 5 fact
+0 fact
+4 inv
+1 inv
+sin 3 0
+3 0 sin
+9 0 sin
+1 8 0 sin
+0 cos
+6 0 cos
+4 5 tan
+1 ln
+1 0 0 log
+1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6
+0 . 1 + 0 . 2
+1 0 / 3 * 3
+1 e 3
+rad 1 sin
+rad pi sin
+rad 1 cos
+2 ee 3
+2 ee 3 + 1
+1 . 5 ee 2
+5 + 3 * 2 ie
+5 + 3 * 2 ie rep
+1 0 - 2 - 3 ie rep
+2 * 3 + 4 ie rep
+5 * 4 ie rep rep
+( 2 + 3 ) ie
+( 2 + 3 ) * 4 ie rep
+1 + ( 2 * ( 3 + 4
+sin ( 3 0
+sin 3 0 + 1
+2 sin
+1 sin cos
+3 neg sqrt
+4 neg sqrt
+0 inv
+2 ln
+0 ln
+1 0 log
+2 pow 0 . 5
+2 pow 1 0 neg
+0 pow 0
+1 0 0 % %
+5 + 5 % + 5 %
+2 0 0 + 1 0 % + 1 0 %
+5 0 % * 2 0 0
+1 0 0 * 5 0 %
+9 9 9 9 9 9 9 9 9 9 + 1
+9 9 9 9 9 9 9 9 9 9 9 9 + 1
+1 / 7
+2 / 3
+1 0 / 4
+1 / 8
+1 / 1 6
+1 / 1 0 0 0
+1 / 1 0 0 0 0
+1 / 3 0 0 0 0 0
+7 . 0 0 0
+0 . 0 0 1
+0 . 0 0 0 0 0 0 0 0 0 1
+1 0 0 0 0 0 0 0 0 0 0
+1 0 0 0 0 0 0 0 0 0 0 0
+5 - 7
+5 - 7 * 2
+3 neg * 2 neg
+3 neg + 4 neg
+7 % 3
+7 % 3 +
+7 . 5 % 2
+1 0 % 3
+pi * 2
+pi * 2 ie
+e pow 2
+2 e
+e e
+pi pi
+( ) 
+) 
+( 3 ) neg
+( 3 + 4 ) sq
+2 + 3 ) 
+1 2 + 3 * 4 - 5 / 2
+5 AC 3
+5 + AC 3
+5 + 3 ie AC
+5 + 3 ie 4
+5 + 3 ie + 4
+5 + 3 ie neg
+5 + 3 ie del
+5 + 3 ie C
+5 + 3 ie sqrt
+9 9 9 fact
+1 7 0 fact
+1 7 1 fact
+2 0 fact
+rad 3 sin
+rad 3 cos
+rad 1 tan
+rad pi tan
+9 0 tan
+9 0 cos
+rad pi 2 / cos
+1 asin
+1 acos
+1 atan
+2 asin
+1 sinh
+1 cosh
+1 tanh
+1 0 2x
+5 ex
+5 10x
+5 2x
+8 log2
+2 7 cuberoot
+2 7 root
+1 0 ex 2

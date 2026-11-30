@@ -1,0 +1,82 @@
+{
+  "capabilities": ["reef-runtime", "binary-patch"],
+  "hypotheses": [
+    {
+      "id": "nib_name_missing",
+      "label": "_nibNameForIdentifier returns nil, so instantiateController logs and returns nil",
+      "predictions": {
+        "trap_nib_nil": "hit",
+        "trap_load_fail": "not_hit",
+        "trap_exit_branch": "hit"
+      }
+    },
+    {
+      "id": "nib_load_fail",
+      "label": "Nib name resolves but _instantiateWithOwner fails",
+      "predictions": {
+        "trap_nib_nil": "not_hit",
+        "trap_load_fail": "hit",
+        "trap_exit_branch": "hit"
+      }
+    },
+    {
+      "id": "controller_missing",
+      "label": "Nib loads but sceneController/nil result leaves no window controller",
+      "predictions": {
+        "trap_nib_nil": "not_hit",
+        "trap_load_fail": "not_hit",
+        "trap_exit_branch": "hit"
+      }
+    },
+    {
+      "id": "controller_wrong_class",
+      "label": "A controller is returned but neither NSWindowController nor NSViewController",
+      "predictions": {
+        "trap_nib_nil": "not_hit",
+        "trap_load_fail": "not_hit",
+        "trap_exit_branch": "hit"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "trap_nib_nil",
+      "label": "Trap the nil nib-name branch in instantiateControllerWithIdentifier:creator:",
+      "cost": 1,
+      "requires": ["reef-runtime", "binary-patch"],
+      "effects": [],
+      "reset": "Restore pristine AppKit and use a fresh CFFIXED_USER_HOME.",
+      "steps": [
+        "Patch ud2 at AppKit image offset 0x1d782a.",
+        "Launch Latest 0.11 under Reef with --stub-missing.",
+        "Record SIGILL hit or no hit."
+      ]
+    },
+    {
+      "id": "trap_load_fail",
+      "label": "Trap the nib-instantiation failure branch",
+      "cost": 1,
+      "requires": ["reef-runtime", "binary-patch"],
+      "effects": [],
+      "reset": "Restore pristine AppKit and use a fresh CFFIXED_USER_HOME.",
+      "steps": [
+        "Patch ud2 at AppKit image offset 0x1d785e.",
+        "Launch Latest 0.11 under Reef with --stub-missing.",
+        "Record SIGILL hit or no hit."
+      ]
+    },
+    {
+      "id": "trap_exit_branch",
+      "label": "Trap the non-window-controller exit branch in _AKLoadMainStoryboard",
+      "cost": 1,
+      "requires": ["reef-runtime", "binary-patch"],
+      "effects": [],
+      "reset": "Restore pristine AppKit and use a fresh CFFIXED_USER_HOME.",
+      "steps": [
+        "Patch ud2 at AppKit image offset 0x1d7cb8.",
+        "Launch Latest 0.11 under Reef with --stub-missing.",
+        "Record SIGILL hit or no hit."
+      ]
+    }
+  ]
+}

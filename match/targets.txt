@@ -1,0 +1,12 @@
+lib/cutefish-reef/usr/bin/login login 100
+bin/reef-authhelper reef-authhelper 100
+libexec/cutefish-reef/reef-open reef-open 48.4
+libexec/cutefish-reef/reef-unsupported reef-unsupported 60
+lib/cutefish-reef/host/libreef-webkit-host.so libreef-webkit-host.so 45.2
+libexec/cutefish-reef/reef-install-package reef-install-package 38.9
+bin/reef reef 31.3
+lib/cutefish-reef/usr/libexec/reef-hdiutil reef-hdiutil 15.5
+bin/reef-diagnose reef-diagnose 38.8
+lib/cutefish-reef/host/libreef-appkit-host.so libreef-appkit-host.so 57.4
+lib/cutefish-reef/lib/libreef-metal-msl.so libreef-metal-msl.so 23
+lib/cutefish-reef/lib/libreef-metal-translator.so libreef-metal-translator.so 23.9

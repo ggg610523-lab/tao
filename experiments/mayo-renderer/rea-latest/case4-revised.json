@@ -1,0 +1,71 @@
+{
+  "capabilities": [
+    "reef-runtime",
+    "binary-patch",
+    "app-bundle-edit",
+    "x11"
+  ],
+  "created_at": "2026-11-30T06:12:18.838Z",
+  "goal": "Explain why NSNib instantiation fails for Latest storyboard nibs under Reef and verify a minimal app-side fix",
+  "hypotheses": [
+    {
+      "id": "directory_nib_data_nil",
+      "label": "AppKit reads the .nib directory as a file, so NSNib initWithNibData receives nil and load fails",
+      "predictions": {
+        "flat_nib_fix": "visible",
+        "trap_nsnib_nil": "hit"
+      }
+    },
+    {
+      "id": "instantiate_returns_no",
+      "label": "NSNib is created but _instantiateWithOwner returns NO for another reason",
+      "predictions": {
+        "flat_nib_fix": "none",
+        "trap_nsnib_nil": "not_hit"
+      }
+    }
+  ],
+  "id": "rpm_b3355980-caf4-4ef5-9b7a-3198bf334e99",
+  "observations": [],
+  "probes": [
+    {
+      "cost": 1,
+      "effects": [],
+      "id": "trap_nsnib_nil",
+      "label": "Trap the no-NSNib failure path in _loadNibNamed",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Restore pristine AppKit and use fresh CFFIXED_USER_HOME.",
+      "steps": [
+        "Patch ud2 at AppKit image offset 0x1d75c4.",
+        "Launch Latest 0.11 under Reef.",
+        "Record SIGILL hit or no hit."
+      ]
+    },
+    {
+      "cost": 3,
+      "effects": [],
+      "id": "flat_nib_fix",
+      "label": "Flatten each .nib directory to its legacy keyedobjects.nib file and relaunch",
+      "requires": [
+        "reef-runtime",
+        "app-bundle-edit",
+        "x11"
+      ],
+      "reset": "Use an untouched copy of Latest.app and pristine AppKit.",
+      "steps": [
+        "In a copied Main.storyboardc, replace every Foo.nib directory with a Foo.nib file containing that directory's keyedobjects.nib.",
+        "Launch the copied app under Reef with unpatched AppKit.",
+        "Enumerate X11 windows and record whether a Latest window appears."
+      ]
+    }
+  ],
+  "revision": 2,
+  "schema_version": 1,
+  "target": {
+    "kind": "mach-o-fat",
+    "sha256": "cfe90804b6508b27f9db6a5e5e926ec38472bd21d6efa7a524840a450881fd70"
+  }
+}

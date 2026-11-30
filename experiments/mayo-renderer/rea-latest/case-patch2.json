@@ -1,0 +1,67 @@
+{
+  "probes": [
+    {
+      "cost": 1,
+      "effects": [],
+      "id": "nsappmain_trap",
+      "label": "Trap _NSApplicationMain entry in a copied AppKit",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at _NSApplicationMain.",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "cost": 2,
+      "effects": [],
+      "id": "akload_trap",
+      "label": "Trap _AKLoadMainStoryboard entry in a copied AppKit",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at _AKLoadMainStoryboard.",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "cost": 3,
+      "effects": [],
+      "id": "instantiate_trap",
+      "label": "Trap instantiateInitialController in a copied AppKit",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at -[NSStoryboard instantiateInitialController].",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "cost": 1,
+      "effects": [],
+      "id": "x11_windows",
+      "label": "Enumerate visible and unmapped X11 windows while Latest runs",
+      "requires": [
+        "x11"
+      ],
+      "reset": "No other Reef app running; empty CFFIXED_USER_HOME.",
+      "steps": [
+        "Launch Latest 0.11 through Reef and wait 15 seconds.",
+        "Run xdotool search --name '.' and getwindowname for every id.",
+        "Record whether any window belongs to Latest."
+      ]
+    }
+  ]
+}

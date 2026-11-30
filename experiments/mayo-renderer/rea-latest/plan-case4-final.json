@@ -1,0 +1,25 @@
+{
+  "status": "resolved",
+  "surviving_ids": [
+    "directory_nib_data_nil"
+  ],
+  "ranked": [],
+  "ignored_observations": [],
+  "applied_observations": [
+    {
+      "id": "obs_cb26ef74ccae93ebeeb086e705e1f617cc5cd12d37ef9c0e0cde4c9654b930de",
+      "probe_id": "trap_nsnib_nil",
+      "authority": "reported",
+      "source": "Patched ud2 at AppKit +0x1d75c4; SIGILL in _loadNibNamed:owner:externalObjects:topLevelObjects: +404 from _loadApplicationScene +140. /tmp/opencode/rea-nsnib.log"
+    },
+    {
+      "id": "obs_6ab28f81d3c25e5c8ab935ca8e4f9fc18fcbb8df7d3cfe5ac019933dbe14a907",
+      "probe_id": "flat_nib_fix",
+      "authority": "reported",
+      "source": "Flattened Main.storyboardc nibs; storyboard loaded and run loop reached, then Swift async SIGILL. /tmp/opencode/rea-flat.log"
+    }
+  ],
+  "excluded": [],
+  "next_probe_id": null,
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

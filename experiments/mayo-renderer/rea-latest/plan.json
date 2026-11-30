@@ -1,0 +1,54 @@
+{
+  "status": "open",
+  "surviving_ids": [
+    "controller_no_show",
+    "startup_block",
+    "storyboard_lookup_fail",
+    "wm_hidden"
+  ],
+  "ranked": [
+    {
+      "id": "x11_windows",
+      "label": "Enumerate visible and unmapped X11 windows while Latest runs",
+      "cost": 1,
+      "gain": 1,
+      "worst_survivors": 3,
+      "score": 1,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "none",
+          "hypothesis_ids": [
+            "controller_no_show",
+            "startup_block",
+            "storyboard_lookup_fail"
+          ]
+        },
+        {
+          "outcome": "visible",
+          "hypothesis_ids": [
+            "wm_hidden"
+          ]
+        }
+      ]
+    }
+  ],
+  "ignored_observations": [],
+  "applied_observations": [],
+  "excluded": [
+    {
+      "id": "akload_trap",
+      "reason": "effect_not_allowed"
+    },
+    {
+      "id": "instantiate_trap",
+      "reason": "effect_not_allowed"
+    },
+    {
+      "id": "nsappmain_trap",
+      "reason": "effect_not_allowed"
+    }
+  ],
+  "next_probe_id": "x11_windows",
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

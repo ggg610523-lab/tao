@@ -1,0 +1,1 @@
+Fresh CFFIXED_USER_HOME directory and an unmodified runtime root copied from reef-stage before each probe.

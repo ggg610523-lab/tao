@@ -1,0 +1,111 @@
+{
+  "capabilities": [
+    "reef-runtime",
+    "binary-patch"
+  ],
+  "created_at": "2026-11-30T06:05:23.290Z",
+  "goal": "Find where the instantiated Latest main window controller stops between showWindow and X11 mapping under Reef",
+  "hypotheses": [
+    {
+      "id": "show_not_called",
+      "label": "AKLoadMainStoryboard does not call showWindow on the instantiated controller",
+      "predictions": {
+        "key_trap": "not_hit",
+        "order_trap": "not_hit",
+        "show_trap": "not_hit"
+      }
+    },
+    {
+      "id": "order_not_called",
+      "label": "showWindow is called but NSWindow ordering is skipped",
+      "predictions": {
+        "key_trap": "not_hit",
+        "order_trap": "not_hit",
+        "show_trap": "hit"
+      }
+    },
+    {
+      "id": "mapping_fails",
+      "label": "showWindow and NSWindow ordering are called but Reef's window server does not map an X11 window",
+      "predictions": {
+        "key_trap": "hit",
+        "order_trap": "hit",
+        "show_trap": "hit"
+      }
+    }
+  ],
+  "id": "rpm_307ba146-3646-4544-97b3-2f50a4821bc4",
+  "observations": [
+    {
+      "authority": "reported",
+      "bindings": {
+        "reset_sha256": "b501a011d18b98c4488623d26f317e3b2af4ef967bef38f396289d9ff437c9c1",
+        "scenario_sha256": "bb06ee15f4925f2b94463df9b32fbff520663bc384cb819e7af760d387acd5b2",
+        "target_sha256": "cfe90804b6508b27f9db6a5e5e926ec38472bd21d6efa7a524840a450881fd70",
+        "toolchain_sha256": "f1319768a5d931c52b455253c0b68d1f1e992bcb693faf612e1123d04e8d2173"
+      },
+      "content_sha256": "d7d46f94b806cb79217e44f643c7863e5e751bc6b5edd4c8bab5d67029eac120",
+      "id": "obs_d7d46f94b806cb79217e44f643c7863e5e751bc6b5edd4c8bab5d67029eac120",
+      "outcome": "not_hit",
+      "partial": false,
+      "probe_id": "show_trap",
+      "source": "Patched ud2 at AppKit -[NSWindowController showWindow:] (image +0x27c300); 15s run exited by timeout with no SIGILL. /tmp/opencode/rea-show.log"
+    }
+  ],
+  "probes": [
+    {
+      "cost": 1,
+      "effects": [],
+      "id": "show_trap",
+      "label": "Trap -[NSWindowController showWindow:] entry",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and unmodified copied AppKit.",
+      "steps": [
+        "Patch ud2 at AppKit -[NSWindowController showWindow:].",
+        "Launch Latest 0.11 under Reef.",
+        "Record SIGILL hit or no hit."
+      ]
+    },
+    {
+      "cost": 2,
+      "effects": [],
+      "id": "key_trap",
+      "label": "Trap -[NSWindow makeKeyAndOrderFront:] entry",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and unmodified copied AppKit.",
+      "steps": [
+        "Patch ud2 at AppKit -[NSWindow makeKeyAndOrderFront:].",
+        "Launch Latest 0.11 under Reef.",
+        "Record SIGILL hit or no hit."
+      ]
+    },
+    {
+      "cost": 2,
+      "effects": [],
+      "id": "order_trap",
+      "label": "Trap -[NSWindow orderWindow:relativeTo:] entry",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and unmodified copied AppKit.",
+      "steps": [
+        "Patch ud2 at AppKit -[NSWindow orderWindow:relativeTo:].",
+        "Launch Latest 0.11 under Reef.",
+        "Record SIGILL hit or no hit."
+      ]
+    }
+  ],
+  "revision": 3,
+  "schema_version": 1,
+  "target": {
+    "kind": "mach-o-fat",
+    "sha256": "cfe90804b6508b27f9db6a5e5e926ec38472bd21d6efa7a524840a450881fd70"
+  }
+}

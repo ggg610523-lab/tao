@@ -1,0 +1,140 @@
+{
+  "capabilities": [
+    "reef-runtime",
+    "x11",
+    "binary-patch"
+  ],
+  "created_at": "2026-11-30T06:02:33.397Z",
+  "goal": "Explain why Latest 0.11 stays alive under Reef but shows no window, and select a minimal runtime/app change that makes the main window visible",
+  "hypotheses": [
+    {
+      "id": "storyboard_lookup_fail",
+      "label": "NSApplicationMain runs, but the storyboard lookup/instantiation path is skipped",
+      "predictions": {
+        "akload_trap": "hit",
+        "instantiate_trap": "not_hit",
+        "nsappmain_trap": "hit",
+        "x11_windows": "none"
+      }
+    },
+    {
+      "id": "controller_no_show",
+      "label": "Initial window controller is instantiated but its window is never ordered onto X11",
+      "predictions": {
+        "akload_trap": "hit",
+        "instantiate_trap": "hit",
+        "nsappmain_trap": "hit",
+        "x11_windows": "none"
+      }
+    },
+    {
+      "id": "startup_block",
+      "label": "Process stalls before NSApplicationMain/AppKit storyboard loading",
+      "predictions": {
+        "akload_trap": "not_hit",
+        "instantiate_trap": "not_hit",
+        "nsappmain_trap": "not_hit",
+        "x11_windows": "none"
+      }
+    },
+    {
+      "id": "wm_hidden",
+      "label": "AppKit creates a window but X11/WM never lists it",
+      "predictions": {
+        "akload_trap": "hit",
+        "instantiate_trap": "hit",
+        "nsappmain_trap": "hit",
+        "x11_windows": "visible"
+      }
+    }
+  ],
+  "id": "rpm_a8fee67f-b1ae-4657-9937-6bca23773b67",
+  "observations": [
+    {
+      "authority": "reported",
+      "bindings": {
+        "reset_sha256": "b501a011d18b98c4488623d26f317e3b2af4ef967bef38f396289d9ff437c9c1",
+        "scenario_sha256": "bb06ee15f4925f2b94463df9b32fbff520663bc384cb819e7af760d387acd5b2",
+        "target_sha256": "cfe90804b6508b27f9db6a5e5e926ec38472bd21d6efa7a524840a450881fd70",
+        "toolchain_sha256": "f1319768a5d931c52b455253c0b68d1f1e992bcb693faf612e1123d04e8d2173"
+      },
+      "content_sha256": "89c9454b5ad530d468435e36d6d3778e7f12281b6c76a5d6af8b023927d3a23e",
+      "id": "obs_89c9454b5ad530d468435e36d6d3778e7f12281b6c76a5d6af8b023927d3a23e",
+      "outcome": "hit",
+      "partial": false,
+      "probe_id": "nsappmain_trap",
+      "source": "Patched ud2 at AppKit _NSApplicationMain (image +0xbc910); Reef reported SIGILL at 0x1007bc910 immediately after launch. /tmp/opencode/rea-nsapp.log"
+    }
+  ],
+  "probes": [
+    {
+      "cost": 1,
+      "effects": [],
+      "id": "nsappmain_trap",
+      "label": "Trap _NSApplicationMain entry in a copied AppKit",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at _NSApplicationMain.",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "cost": 2,
+      "effects": [],
+      "id": "akload_trap",
+      "label": "Trap _AKLoadMainStoryboard entry in a copied AppKit",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at _AKLoadMainStoryboard.",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "cost": 3,
+      "effects": [],
+      "id": "instantiate_trap",
+      "label": "Trap instantiateInitialController in a copied AppKit",
+      "requires": [
+        "reef-runtime",
+        "binary-patch"
+      ],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at -[NSStoryboard instantiateInitialController].",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "cost": 1,
+      "effects": [],
+      "id": "x11_windows",
+      "label": "Enumerate visible and unmapped X11 windows while Latest runs",
+      "requires": [
+        "x11"
+      ],
+      "reset": "No other Reef app running; empty CFFIXED_USER_HOME.",
+      "steps": [
+        "Launch Latest 0.11 through Reef and wait 15 seconds.",
+        "Run xdotool search --name '.' and getwindowname for every id.",
+        "Record whether any window belongs to Latest."
+      ]
+    }
+  ],
+  "revision": 4,
+  "schema_version": 1,
+  "target": {
+    "kind": "mach-o-fat",
+    "sha256": "cfe90804b6508b27f9db6a5e5e926ec38472bd21d6efa7a524840a450881fd70"
+  }
+}

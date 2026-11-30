@@ -1,0 +1,60 @@
+{
+  "status": "open",
+  "surviving_ids": [
+    "other_async_force_unwrap",
+    "touchbar_outlet_force_unwrap"
+  ],
+  "ranked": [
+    {
+      "id": "trap_async_unwrap",
+      "label": "Record the natural SIGILL after flattened storyboard load",
+      "cost": 1,
+      "gain": 1,
+      "worst_survivors": 1,
+      "score": 1,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "touchbar_outlet_force_unwrap"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "other_async_force_unwrap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nil_safe_patch",
+      "label": "Replace four nil-trap conditional jumps in updateCheckerDidFinishCheckingForUpdates with jumps to their continuations",
+      "cost": 2,
+      "gain": 1,
+      "worst_survivors": 1,
+      "score": 0.5,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "none",
+          "hypothesis_ids": [
+            "other_async_force_unwrap"
+          ]
+        },
+        {
+          "outcome": "visible",
+          "hypothesis_ids": [
+            "touchbar_outlet_force_unwrap"
+          ]
+        }
+      ]
+    }
+  ],
+  "ignored_observations": [],
+  "applied_observations": [],
+  "excluded": [],
+  "next_probe_id": "trap_async_unwrap",
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

@@ -1,0 +1,87 @@
+{
+  "status": "open",
+  "surviving_ids": [
+    "mapping_fails",
+    "order_not_called",
+    "show_not_called"
+  ],
+  "ranked": [
+    {
+      "id": "show_trap",
+      "label": "Trap -[NSWindowController showWindow:] entry",
+      "cost": 1,
+      "gain": 1,
+      "worst_survivors": 2,
+      "score": 1,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "mapping_fails",
+            "order_not_called"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "show_not_called"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key_trap",
+      "label": "Trap -[NSWindow makeKeyAndOrderFront:] entry",
+      "cost": 2,
+      "gain": 1,
+      "worst_survivors": 2,
+      "score": 0.5,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "mapping_fails"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "order_not_called",
+            "show_not_called"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order_trap",
+      "label": "Trap -[NSWindow orderWindow:relativeTo:] entry",
+      "cost": 2,
+      "gain": 1,
+      "worst_survivors": 2,
+      "score": 0.5,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "mapping_fails"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "order_not_called",
+            "show_not_called"
+          ]
+        }
+      ]
+    }
+  ],
+  "ignored_observations": [],
+  "applied_observations": [],
+  "excluded": [],
+  "next_probe_id": "show_trap",
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

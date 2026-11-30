@@ -1,0 +1,19 @@
+{
+  "status": "resolved",
+  "surviving_ids": [
+    "nib_load_fail"
+  ],
+  "ranked": [],
+  "ignored_observations": [],
+  "applied_observations": [
+    {
+      "id": "obs_f157a897e1b61d42b0d9685bd24ff276abb4da8c977cdd283e15d19983015630",
+      "probe_id": "trap_load_fail",
+      "authority": "reported",
+      "source": "Patched ud2 at AppKit +0x1d785e; SIGILL in instantiateControllerWithIdentifier:creator: +494 from instantiateInitialControllerWithCreator: +221. /tmp/opencode/rea-loadfail.log"
+    }
+  ],
+  "excluded": [],
+  "next_probe_id": null,
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

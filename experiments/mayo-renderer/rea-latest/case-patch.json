@@ -1,0 +1,99 @@
+{
+  "capabilities": ["reef-runtime", "x11", "binary-patch"],
+  "hypotheses": [
+    {
+      "id": "storyboard_lookup_fail",
+      "label": "NSApplicationMain runs, but the storyboard lookup/instantiation path is skipped",
+      "predictions": {
+        "nsappmain_trap": "hit",
+        "akload_trap": "hit",
+        "instantiate_trap": "not_hit",
+        "x11_windows": "none"
+      }
+    },
+    {
+      "id": "controller_no_show",
+      "label": "Initial window controller is instantiated but its window is never ordered onto X11",
+      "predictions": {
+        "nsappmain_trap": "hit",
+        "akload_trap": "hit",
+        "instantiate_trap": "hit",
+        "x11_windows": "none"
+      }
+    },
+    {
+      "id": "startup_block",
+      "label": "Process stalls before NSApplicationMain/AppKit storyboard loading",
+      "predictions": {
+        "nsappmain_trap": "not_hit",
+        "akload_trap": "not_hit",
+        "instantiate_trap": "not_hit",
+        "x11_windows": "none"
+      }
+    },
+    {
+      "id": "wm_hidden",
+      "label": "AppKit creates a window but X11/WM never lists it",
+      "predictions": {
+        "nsappmain_trap": "hit",
+        "akload_trap": "hit",
+        "instantiate_trap": "hit",
+        "x11_windows": "visible"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "nsappmain_trap",
+      "label": "Trap _NSApplicationMain entry in a copied AppKit",
+      "cost": 1,
+      "requires": ["reef-runtime", "binary-patch"],
+      "effects": ["temporary-runtime-copy"],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at _NSApplicationMain.",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "id": "akload_trap",
+      "label": "Trap _AKLoadMainStoryboard entry in a copied AppKit",
+      "cost": 2,
+      "requires": ["reef-runtime", "binary-patch"],
+      "effects": ["temporary-runtime-copy"],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at _AKLoadMainStoryboard.",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "id": "instantiate_trap",
+      "label": "Trap instantiateInitialController in a copied AppKit",
+      "cost": 3,
+      "requires": ["reef-runtime", "binary-patch"],
+      "effects": ["temporary-runtime-copy"],
+      "reset": "Fresh CFFIXED_USER_HOME and an unmodified copy of the runtime root.",
+      "steps": [
+        "Patch a copied AppKit binary with ud2 at -[NSStoryboard instantiateInitialController].",
+        "Launch Latest 0.11 through Reef with --stub-missing.",
+        "Record whether Reef reports SIGILL at the patched entry address."
+      ]
+    },
+    {
+      "id": "x11_windows",
+      "label": "Enumerate visible and unmapped X11 windows while Latest runs",
+      "cost": 1,
+      "requires": ["x11"],
+      "effects": [],
+      "reset": "No other Reef app running; empty CFFIXED_USER_HOME.",
+      "steps": [
+        "Launch Latest 0.11 through Reef and wait 15 seconds.",
+        "Run xdotool search --name '.' and getwindowname for every id.",
+        "Record whether any window belongs to Latest."
+      ]
+    }
+  ]
+}

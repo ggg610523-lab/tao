@@ -1,0 +1,54 @@
+hstack measure (300.0, 40.0)
+  (0.0, 40.0, 50.0, 20.0)
+  (50.0, 50.0, 220.0, 0.0)
+  (270.0, 30.0, 30.0, 40.0)
+vstack measure (40.0, 34.0)
+  (10.0, 10.0, 20.0, 20.0)
+  (10.0, 34.0, 40.0, 10.0)
+flex inf (inf, 20.0) nil (20.0, 20.0)
+env true 1.0 nil light
+env set false
+state 3 3
+build 1 (7.0, 10.0) runs 1 entries 1
+reuse true runs 1
+dirty true true true
+rebuild false (12.0, 10.0) runs 2
+stacks 1 PaddingElement (200.0, 49.0)
+  StackElement (16.0, 0.0, 168.0, 100.0) [(16.0, 0.0, 168.0, 10.0), (16.0, 14.0, 10.0, 10.0), (16.0, 28.0, 60.0, 16.0), (16.0, 48.0, 10.0, 1.0)]
+stacks 1 PaddingElement (200.0, 49.0)
+  StackElement (16.0, 0.0, 168.0, 100.0) [(16.0, 0.0, 168.0, 10.0), (16.0, 14.0, 100.0, 10.0), (16.0, 28.0, 60.0, 16.0), (16.0, 48.0, 10.0, 1.0)]
+font body 13.0 nil false nil nil
+font headline 13.0 Optional(0.4) false nil nil
+font largeTitle.italic 26.0 nil true nil nil
+font system20.weight 20.0 Optional(-0.4) false Optional(SwiftUI.Font.Design.monospaced) nil
+font custom 12.0 nil false nil Optional("Menlo")
+font equal true false true
+line [13.0, 16.0, 20.5, 24.0, 31.0] [13.0, 20.0, 25.0]
+nsfont 13.0 true
+text Hello, world 12 Optional(13.0) 13.0 Optional(16.0) Optional(0) Optional(0)
+text paint true
+text case ABC Optional(2)
+text layout nil 32.0 [16.0, 16.0] [0.0, 16.0]
+text layout Optional(100.0) 64.0 [16.0, 48.0] [0.0, 16.0]
+text baseline Optional(12.9130859375) text(13.0)
+text drawing (5.0, 7.0, 10.0, 17.0) 1 true
+text drawing (5.0, 7.0, 400.0, 17.0) 1 false
+text same true false false true false true
+localized Hello %@, %lld items at 100%% true 2
+localized text Plain key Hello Ana, 3 items at 100% 2.500000 x
+markdown AttributedTextStorage Some bold word
+attributed runs ["A :", "b:b", " :", "c:m", " :", "d:i"]
+modifiers 19.0 Optional(0.4) false 1.0 0.5 Optional(19.0) Optional(1.5) Optional(1)
+foreach (30.0, 58.0) [10.0, 20.0, 30.0, 7.0, 9.0] ["0", "1", "2", "a", "b"]
+text environment Optional(1) 4.0 Optional(5) Optional(1) Optional(0.4) (97.0, 16.0)
+color light 255.0 56.0 60.0 1.0
+color dark 255.0 66.0 69.0 1.0
+color white 1.0 1.0
+color eq true false true true true true true true
+color rgb 255.0,128.0,0.0,1.0 128.0,128.0,128.0,0.25 255.0,56.0,60.0,0.5 51.0,102.0,153.0,1.0
+color mix 127.0,127.0,127.0,1.0 255.0,255.0,255.0,1.0 99.0,99.0,99.0,1.0 38.0,38.0,38.0,1.0
+color resolved true [0.5, 0.5, 0.5, 1.0]
+env text 1.5 2.0 -3.0 true true true Optional(SwiftUI.Text.Scale(factor: 0.8461538461538461)) Optional(true) true
+env limits Optional(4) Optional(2) true visible true
+env scroll true false EdgeInsets(top: 7.0, leading: 0.0, bottom: 0.0, trailing: 7.0) Optional(SwiftUI.UnitPoint(x: 0.5, y: 0.5)) Optional(SwiftUI.UnitPoint(x: 0.5, y: 0.5)) 5
+env other Optional("k") Optional(16) Optional("message") 2 true false

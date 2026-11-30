@@ -1,0 +1,19 @@
+{
+  "status": "resolved",
+  "surviving_ids": [
+    "show_not_called"
+  ],
+  "ranked": [],
+  "ignored_observations": [],
+  "applied_observations": [
+    {
+      "id": "obs_d7d46f94b806cb79217e44f643c7863e5e751bc6b5edd4c8bab5d67029eac120",
+      "probe_id": "show_trap",
+      "authority": "reported",
+      "source": "Patched ud2 at AppKit -[NSWindowController showWindow:] (image +0x27c300); 15s run exited by timeout with no SIGILL. /tmp/opencode/rea-show.log"
+    }
+  ],
+  "excluded": [],
+  "next_probe_id": null,
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

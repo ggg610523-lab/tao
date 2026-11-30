@@ -1,0 +1,86 @@
+{
+  "status": "open",
+  "surviving_ids": [
+    "controller_missing",
+    "controller_wrong_class",
+    "nib_load_fail",
+    "nib_name_missing"
+  ],
+  "ranked": [
+    {
+      "id": "trap_load_fail",
+      "label": "Trap the nib-instantiation failure branch",
+      "cost": 1,
+      "gain": 1,
+      "worst_survivors": 3,
+      "score": 1,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "nib_load_fail"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "controller_missing",
+            "controller_wrong_class",
+            "nib_name_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trap_nib_nil",
+      "label": "Trap the nil nib-name branch in instantiateControllerWithIdentifier:creator:",
+      "cost": 1,
+      "gain": 1,
+      "worst_survivors": 3,
+      "score": 1,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "nib_name_missing"
+          ]
+        },
+        {
+          "outcome": "not_hit",
+          "hypothesis_ids": [
+            "controller_missing",
+            "controller_wrong_class",
+            "nib_load_fail"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trap_exit_branch",
+      "label": "Trap the non-window-controller exit branch in _AKLoadMainStoryboard",
+      "cost": 1,
+      "gain": 0,
+      "worst_survivors": 4,
+      "score": 0,
+      "unknown_prediction_ids": [],
+      "partitions": [
+        {
+          "outcome": "hit",
+          "hypothesis_ids": [
+            "controller_missing",
+            "controller_wrong_class",
+            "nib_load_fail",
+            "nib_name_missing"
+          ]
+        }
+      ]
+    }
+  ],
+  "ignored_observations": [],
+  "applied_observations": [],
+  "excluded": [],
+  "next_probe_id": "trap_load_fail",
+  "scope": "Declared finite hypotheses and predicted outcomes; ranking is a heuristic, not a calibrated probability or independent attestation."
+}

@@ -1,5 +1,12 @@
-# reef-src (private)
+# tao — reef-src mirror
+
 Source of the ELF programs and libraries of Reef, reconstructed function by function. Linux only. BSD-3-Clause (see NOTICE).
+
+> **Ownership and provenance:** Reef is a separate project and is not owned by the maintainer of this repository. The clean-room code included here was provided by **Alecs**. This repository mirrors the work kept in `~/Music/reef-src-main`; no ownership of Reef is claimed here.
+
+## CotEditor running under the Reef runtime
+
+![CotEditor running under the Reef runtime](artifacts/coteditor-final.png)
 
 **Total of the 12 ELF files: 37.1 % of the code bytes (1421109 of 3828323) and 76.1 % of the functions (3850 of 5060) are the
 same as in the published binaries** (2026-11-26). `tools/total.py` computes it; every CI run prints it at the end of the match
