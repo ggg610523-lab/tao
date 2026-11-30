@@ -2,7 +2,9 @@
 
 Source of the ELF programs and libraries of Reef, reconstructed function by function. Linux only. BSD-3-Clause (see NOTICE).
 
-> **Ownership and provenance:** Reef is a separate project and is not owned by the maintainer of this repository. The clean-room code included here was provided by **Alecs**. This repository mirrors the work kept in `~/Music/reef-src-main`; no ownership of Reef is claimed here.
+> **Ownership and provenance:** I do not own Reef. Reef is a separate project and is not owned by the maintainer of this repository; no ownership of Reef is claimed here. This repository mirrors the work kept in `~/Music/reef-src-main`.
+>
+> **Special thanks:** **Alecs (Alexandru Bălan)**, creator of **pearOS**, for providing the clean-room Reef code used here, and **egely (@egely1337)**, creator of **Mayonnaise**, for the UI toolkit used by this port.
 
 ## CotEditor running under the Reef runtime
 
