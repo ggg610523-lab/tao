@@ -7,7 +7,9 @@ frameworks/out/
 build/
 build-toolkit/
 experiments/mayo-renderer/build/
-artifacts/
+artifacts/*
+!artifacts/coteditor-final.png
+!artifacts/coteditor-mayo.png
 runtime/
 upstream/
 third_party/*/build*/

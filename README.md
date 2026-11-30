@@ -8,7 +8,9 @@ Source of the ELF programs and libraries of Reef, reconstructed function by func
 
 ## CotEditor running under the Reef runtime
 
-![CotEditor running under the Reef runtime](artifacts/coteditor-final.png)
+![CotEditor running through the native Mayonnaise host](artifacts/coteditor-mayo.png)
+
+*CotEditor 7.2.0 running through Mayonnaise (`MAYO_RENDERER=gl`): real Mayo windows, menus, controls and glyphs.*
 
 **Total of the 12 ELF files: 37.1 % of the code bytes (1421109 of 3828323) and 76.1 % of the functions (3850 of 5060) are the
 same as in the published binaries** (2026-11-26). `tools/total.py` computes it; every CI run prints it at the end of the match
